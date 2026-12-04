@@ -18,7 +18,12 @@ func writeJSON(w http.ResponseWriter, r *http.Request, v any, maxAge int) {
 		writeError(w, http.StatusInternalServerError, "could not encode the response")
 		return
 	}
-	body = append(body, '\n')
+	writeBody(w, r, append(body, '\n'), "application/json; charset=utf-8", maxAge)
+}
+
+// writeBody sends body with an ETag (a hash of it) and Cache-Control, or an
+// empty 304 when If-None-Match already names it.
+func writeBody(w http.ResponseWriter, r *http.Request, body []byte, contentType string, maxAge int) {
 	sum := sha256.Sum256(body)
 	etag := `"` + hex.EncodeToString(sum[:12]) + `"`
 
@@ -30,7 +35,7 @@ func writeJSON(w http.ResponseWriter, r *http.Request, v any, maxAge int) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
-	h.Set("Content-Type", "application/json; charset=utf-8")
+	h.Set("Content-Type", contentType)
 	h.Set("Content-Length", strconv.Itoa(len(body)))
 	_, _ = w.Write(body)
 }

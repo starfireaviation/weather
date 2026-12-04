@@ -363,39 +363,43 @@ func (s *Server) categories(w http.ResponseWriter, r *http.Request) {
 	}
 	out := make([]categoryOut, 0, len(ids))
 	for _, id := range ids {
-		icao := s.Store.Resolve(id)
-		c := categoryOut{Station: icao, Source: "none"}
-		if forecast {
-			if t, ok := s.Store.TAF(icao); ok {
-				if cond, ok := t.At(at); ok {
-					issued := t.Issued
-					c.Source, c.Category, c.WorstCategory = "taf", cond.Category, cond.WorstCategory
-					c.ThunderstormPossible = cond.ThunderstormPossible
-					c.Time = &issued
-					c.WindSpeedKt, c.WindGustKt = cond.Prevailing.WindSpeedKt, cond.Prevailing.WindGustKt
-					f := cond.Flags
-					c.Flags = &f
-					out = append(out, c)
-					continue
-				}
-			}
-		}
-		if m, ok := s.Store.Metar(icao); ok {
-			mo := s.metarOut(m)
-			obs := m.Observed
-			c.Source, c.Category = "metar", m.Category
-			c.Time, c.AgeMinutes, c.Stale = &obs, &mo.AgeMinutes, mo.Stale
-			c.WindSpeedKt, c.WindGustKt = m.WindSpeedKt, m.WindGustKt
-			f := m.Flags
-			c.Flags = &f
-		}
-		out = append(out, c)
+		out = append(out, s.categoryFor(s.Store.Resolve(id), at, forecast))
 	}
 	body := map[string]any{"count": len(out), "stations": out}
 	if forecast {
 		body["at"] = at
 	}
 	writeJSON(w, r, body, maxAgeMetars)
+}
+
+// categoryFor works out one station's entry: from its TAF when forecast is
+// set and the TAF covers at, otherwise from its METAR, otherwise source none.
+func (s *Server) categoryFor(icao string, at time.Time, forecast bool) categoryOut {
+	c := categoryOut{Station: icao, Source: "none"}
+	if forecast {
+		if t, ok := s.Store.TAF(icao); ok {
+			if cond, ok := t.At(at); ok {
+				issued := t.Issued
+				c.Source, c.Category, c.WorstCategory = "taf", cond.Category, cond.WorstCategory
+				c.ThunderstormPossible = cond.ThunderstormPossible
+				c.Time = &issued
+				c.WindSpeedKt, c.WindGustKt = cond.Prevailing.WindSpeedKt, cond.Prevailing.WindGustKt
+				f := cond.Flags
+				c.Flags = &f
+				return c
+			}
+		}
+	}
+	if m, ok := s.Store.Metar(icao); ok {
+		mo := s.metarOut(m)
+		obs := m.Observed
+		c.Source, c.Category = "metar", m.Category
+		c.Time, c.AgeMinutes, c.Stale = &obs, &mo.AgeMinutes, mo.Stale
+		c.WindSpeedKt, c.WindGustKt = m.WindSpeedKt, m.WindGustKt
+		f := m.Flags
+		c.Flags = &f
+	}
+	return c
 }
 
 // parseAt reads at=: empty or "now" for current conditions, "+3h" or "+90m"
