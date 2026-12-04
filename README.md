@@ -20,6 +20,8 @@ or `country=`. `fields=a,b` trims each entry to those fields.
 | Endpoint | What it returns | Cached for |
 |---|---|---|
 | `GET /v1/categories?ids=KLZU,KATL[&at=+3h]` | Per station, in the order asked: flight category, wind, gust, flags, age/stale. With `at=` in the future, from the TAF (worst category including TEMPO/PROB), falling back to the METAR | 60 s |
+| `GET /v1/maps/{id}[?format=text][&at=+3h]` | Every LED of a map profile, in LED order: category, flags, windy, stale. `format=text` is one line per LED (`0 KLZU MVFR LH`) for ESP32s; see [`docs/maps.md`](docs/maps.md) | 60 s |
+| `GET /v1/maps` | Map profiles: id, name, LED count, wind threshold | 1 h |
 | `GET /v1/metars?ids=…` · `/v1/metars/{id}` | Latest METARs, decoded, with `category`, `ceilingFt`, `flags`, `ageMinutes`, `stale` | 60 s |
 | `GET /v1/tafs?ids=…` · `/v1/tafs/{id}` | Current TAFs with each forecast group decoded | 5 min |
 | `GET /v1/stations?…` · `/v1/stations/{id}` | Stations: name, state, country, position, what they report | 1 h |
@@ -78,6 +80,7 @@ All settings are environment variables; none are secret.
 | `STALE_AFTER` | `90m` | Age at which a METAR is flagged `stale` |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 | `LOG_FORMAT` | `json` | `json` or `text` |
+| `MAPS_DIR` | none | Directory of extra map profiles (`*.json`); one with a built-in id replaces it |
 
 When upstream fails, the service keeps serving what it has (each METAR's `ageMinutes` and
 `stale` show it ageing) and retries sooner than its usual interval.
@@ -90,6 +93,7 @@ When upstream fails, the service keeps serving what it has (each METAR's `ageMin
 | `internal/awc` | Downloads (with ETag/If-Modified-Since) and parses the METAR CSV, TAF XML and station JSON |
 | `internal/wx` | Types, flight category, ceiling, flags, TAF conditions at a given time |
 | `internal/store` | In-memory store, plus the `Recorder` and `History` interfaces history storage will implement |
+| `internal/maps` | Map profiles; built-in ones in `internal/maps/profiles` |
 | `internal/poller` | Fetches each data set on its interval |
 | `internal/api` | HTTP handlers and the OpenAPI description |
 
