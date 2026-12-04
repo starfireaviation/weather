@@ -1,0 +1,1266 @@
+[
+ {
+  "id": "CYBU",
+  "icaoId": "CYBU",
+  "iataId": null,
+  "faaId": null,
+  "wmoId": "71130",
+  "site": "Nipawin",
+  "lat": 53.333,
+  "lon": -104.005,
+  "elev": 369,
+  "state": "SK",
+  "country": "CA",
+  "priority": 7,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "CYMU",
+  "icaoId": "CYMU",
+  "iataId": "YUD",
+  "faaId": null,
+  "wmoId": null,
+  "site": "Umiujaq Arpt",
+  "lat": 56.538,
+  "lon": -76.52,
+  "elev": 69,
+  "state": "QC",
+  "country": "CA",
+  "priority": 3,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "CYPD",
+  "icaoId": "CYPD",
+  "iataId": "YPS",
+  "faaId": null,
+  "wmoId": "71041",
+  "site": "Port Hawkesbury Arpt",
+  "lat": 45.657,
+  "lon": -61.374,
+  "elev": 106,
+  "state": "NS",
+  "country": "CA",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "CYPO",
+  "icaoId": "CYPO",
+  "iataId": "YPO",
+  "faaId": null,
+  "wmoId": null,
+  "site": "Peawanuck Arpt",
+  "lat": 54.988,
+  "lon": -85.439,
+  "elev": 49,
+  "state": "ON",
+  "country": "CA",
+  "priority": 3,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "CYZR",
+  "icaoId": "CYZR",
+  "iataId": "YZR",
+  "faaId": null,
+  "wmoId": "71704",
+  "site": "Sarnia/Hadfield Arpt",
+  "lat": 42.995,
+  "lon": -82.307,
+  "elev": 181,
+  "state": "ON",
+  "country": "CA",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "EDDB",
+  "icaoId": "EDDB",
+  "iataId": "BER",
+  "faaId": null,
+  "wmoId": "10385",
+  "site": "Berlin/Brandenburg Intl",
+  "lat": 52.38068,
+  "lon": 13.53064,
+  "elev": 48,
+  "state": "BR",
+  "country": "DE",
+  "priority": 0,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "EGPD",
+  "icaoId": "EGPD",
+  "iataId": "ABZ",
+  "faaId": null,
+  "wmoId": "03091",
+  "site": "Aberdeen Arpt",
+  "lat": 57.205,
+  "lon": -2.205,
+  "elev": 65,
+  "state": "SC",
+  "country": "GB",
+  "priority": 3,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "EKBI",
+  "icaoId": "EKBI",
+  "iataId": "BLL",
+  "faaId": null,
+  "wmoId": "06104",
+  "site": "Billund Arpt",
+  "lat": 55.74,
+  "lon": 9.152,
+  "elev": 67,
+  "state": "SY",
+  "country": "DK",
+  "priority": 2,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "EKOD",
+  "icaoId": "EKOD",
+  "iataId": "ODE",
+  "faaId": null,
+  "wmoId": "06120",
+  "site": "Odense Arpt",
+  "lat": 55.475,
+  "lon": 10.331,
+  "elev": 13,
+  "state": "SY",
+  "country": "DK",
+  "priority": 5,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "FQMA",
+  "icaoId": "FQMA",
+  "iataId": "MPM",
+  "faaId": null,
+  "wmoId": "67341",
+  "site": "Maputo Intl",
+  "lat": -25.921,
+  "lon": 32.573,
+  "elev": 34,
+  "state": "MP",
+  "country": "MZ",
+  "priority": 2,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "K18A",
+  "icaoId": "K18A",
+  "iataId": null,
+  "faaId": "18A",
+  "wmoId": null,
+  "site": "Canon/Franklin Cnty",
+  "lat": 34.34183,
+  "lon": -83.13162,
+  "elev": 260,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "K1A5",
+  "icaoId": "K1A5",
+  "iataId": null,
+  "faaId": "1A5",
+  "wmoId": null,
+  "site": "Franklin/Macon Cnty",
+  "lat": 35.22276,
+  "lon": -83.41496,
+  "elev": 611,
+  "state": "NC",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "K3J7",
+  "icaoId": "K3J7",
+  "iataId": null,
+  "faaId": null,
+  "wmoId": null,
+  "site": "Greensboro/Greene Cnty",
+  "lat": 33.598,
+  "lon": -83.14,
+  "elev": 207,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "K49A",
+  "icaoId": "K49A",
+  "iataId": null,
+  "faaId": "49A",
+  "wmoId": null,
+  "site": "Ellijay/Gilmer Cnty",
+  "lat": 34.63009,
+  "lon": -84.52713,
+  "elev": 449,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "K54J",
+  "icaoId": "K54J",
+  "iataId": null,
+  "faaId": "54J",
+  "wmoId": null,
+  "site": "DeFuniak Springs Muni",
+  "lat": 30.73117,
+  "lon": -86.15421,
+  "elev": 87,
+  "state": "FL",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "K6A2",
+  "icaoId": "K6A2",
+  "iataId": null,
+  "faaId": "6A2",
+  "wmoId": null,
+  "site": "Griffin/Spalding Cnty",
+  "lat": 33.227,
+  "lon": -84.275,
+  "elev": 290,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "K9A5",
+  "icaoId": "K9A5",
+  "iataId": null,
+  "faaId": "9A5",
+  "wmoId": null,
+  "site": "Lafayette/Barwick Arpt",
+  "lat": 34.68463,
+  "lon": -85.28988,
+  "elev": 234,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KAHN",
+  "icaoId": "KAHN",
+  "iataId": "AHN",
+  "faaId": "AHN",
+  "wmoId": "72311",
+  "site": "Athens/Epps Arpt",
+  "lat": 33.94773,
+  "lon": -83.32736,
+  "elev": 241,
+  "state": "GA",
+  "country": "US",
+  "priority": 3,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KAJR",
+  "icaoId": "KAJR",
+  "iataId": null,
+  "faaId": "AJR",
+  "wmoId": null,
+  "site": "Cornelia/Habersham Cnty",
+  "lat": 34.50061,
+  "lon": -83.55188,
+  "elev": 441,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KAND",
+  "icaoId": "KAND",
+  "iataId": "AND",
+  "faaId": "AND",
+  "wmoId": "72319",
+  "site": "Anderson Rgnl",
+  "lat": 34.49801,
+  "lon": -82.70923,
+  "elev": 233,
+  "state": "SC",
+  "country": "US",
+  "priority": 3,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KASD",
+  "icaoId": "KASD",
+  "iataId": null,
+  "faaId": "ASD",
+  "wmoId": "72233",
+  "site": "Slidell Arpt",
+  "lat": 30.34356,
+  "lon": -89.82237,
+  "elev": 8,
+  "state": "LA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KATL",
+  "icaoId": "KATL",
+  "iataId": "ATL",
+  "faaId": "ATL",
+  "wmoId": "72219",
+  "site": "Atlanta/Hartsfield-Jackson Intl",
+  "lat": 33.62972,
+  "lon": -84.44223,
+  "elev": 309,
+  "state": "GA",
+  "country": "US",
+  "priority": 0,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KCCO",
+  "icaoId": "KCCO",
+  "iataId": null,
+  "faaId": "CCO",
+  "wmoId": null,
+  "site": "Newnan/Coweta Cnty",
+  "lat": 33.3107,
+  "lon": -84.77132,
+  "elev": 290,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KCEU",
+  "icaoId": "KCEU",
+  "iataId": "CEU",
+  "faaId": "CEU",
+  "wmoId": null,
+  "site": "Clemson/Oconee Cnty",
+  "lat": 34.67221,
+  "lon": -82.88142,
+  "elev": 270,
+  "state": "SC",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KCHA",
+  "icaoId": "KCHA",
+  "iataId": "CHA",
+  "faaId": "CHA",
+  "wmoId": "72324",
+  "site": "Chattanooga Metro",
+  "lat": 35.03363,
+  "lon": -85.20039,
+  "elev": 203,
+  "state": "TN",
+  "country": "US",
+  "priority": 3,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KCMX",
+  "icaoId": "KCMX",
+  "iataId": "CMX",
+  "faaId": "CMX",
+  "wmoId": "72744",
+  "site": "Houghton Cnty Mem",
+  "lat": 47.17046,
+  "lon": -88.48538,
+  "elev": 326,
+  "state": "MI",
+  "country": "US",
+  "priority": 3,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KCNI",
+  "icaoId": "KCNI",
+  "iataId": null,
+  "faaId": "CNI",
+  "wmoId": null,
+  "site": "Canton/Cherokee Cnty",
+  "lat": 34.31,
+  "lon": -84.424,
+  "elev": 371,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KCPP",
+  "icaoId": "KCPP",
+  "iataId": null,
+  "faaId": "CPP",
+  "wmoId": null,
+  "site": "Greensboro/Greene Cnty",
+  "lat": 33.59906,
+  "lon": -83.14014,
+  "elev": 207,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KCTJ",
+  "icaoId": "KCTJ",
+  "iataId": null,
+  "faaId": "CTJ",
+  "wmoId": null,
+  "site": "Carrollton/W Georgia Rgnl",
+  "lat": 33.63126,
+  "lon": -85.15382,
+  "elev": 351,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KCVC",
+  "icaoId": "KCVC",
+  "iataId": null,
+  "faaId": "CVC",
+  "wmoId": null,
+  "site": "Covington Muni",
+  "lat": 33.63122,
+  "lon": -83.8482,
+  "elev": 240,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KCZL",
+  "icaoId": "KCZL",
+  "iataId": null,
+  "faaId": "CZL",
+  "wmoId": null,
+  "site": "Calhoun/Tom David Fld",
+  "lat": 34.45,
+  "lon": -84.936,
+  "elev": 197,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KD73",
+  "icaoId": "KD73",
+  "iataId": null,
+  "faaId": "D73",
+  "wmoId": null,
+  "site": "Monroe/Walton Cnty",
+  "lat": 33.78258,
+  "lon": -83.69482,
+  "elev": 254,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KDNN",
+  "icaoId": "KDNN",
+  "iataId": "DNN",
+  "faaId": "DNN",
+  "wmoId": null,
+  "site": "Dalton Muni",
+  "lat": 34.72699,
+  "lon": -84.87331,
+  "elev": 216,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KDZJ",
+  "icaoId": "KDZJ",
+  "iataId": null,
+  "faaId": "DZJ",
+  "wmoId": null,
+  "site": "Blairsville Arpt",
+  "lat": 34.85518,
+  "lon": -84.00143,
+  "elev": 578,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KEBA",
+  "icaoId": "KEBA",
+  "iataId": null,
+  "faaId": "EBA",
+  "wmoId": null,
+  "site": "Elberton/Patz Fld",
+  "lat": 34.09574,
+  "lon": -82.81209,
+  "elev": 180,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KEGI",
+  "icaoId": "KEGI",
+  "iataId": "EGI",
+  "faaId": "EGI",
+  "wmoId": null,
+  "site": "Eglin AFB/Duke Fld",
+  "lat": 30.653,
+  "lon": -86.525,
+  "elev": 59,
+  "state": "FL",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KFFC",
+  "icaoId": "KFFC",
+  "iataId": null,
+  "faaId": "FFC",
+  "wmoId": null,
+  "site": "Peachtree City/Falcon Fld",
+  "lat": 33.35428,
+  "lon": -84.56892,
+  "elev": 242,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KFHM",
+  "icaoId": "KFHM",
+  "iataId": null,
+  "faaId": null,
+  "wmoId": null,
+  "site": "Los Angeles Downtown",
+  "lat": 34.0677,
+  "lon": -118.2417,
+  "elev": 126,
+  "state": "CA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KFTY",
+  "icaoId": "KFTY",
+  "iataId": "FTY",
+  "faaId": "FTY",
+  "wmoId": null,
+  "site": "Atlanta/Fulton Cnty",
+  "lat": 33.77759,
+  "lon": -84.52465,
+  "elev": 245,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KGVL",
+  "icaoId": "KGVL",
+  "iataId": "GVL",
+  "faaId": "GVL",
+  "wmoId": null,
+  "site": "Gainesville/Gilmer Mem",
+  "lat": 34.27209,
+  "lon": -83.83045,
+  "elev": 387,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KHMP",
+  "icaoId": "KHMP",
+  "iataId": null,
+  "faaId": "HMP",
+  "wmoId": null,
+  "site": "Hampton/Henry Cnty",
+  "lat": 33.39158,
+  "lon": -84.33123,
+  "elev": 263,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KHQU",
+  "icaoId": "KHQU",
+  "iataId": null,
+  "faaId": "HQU",
+  "wmoId": null,
+  "site": "Thomson/McDuffie Cnty",
+  "lat": 33.52786,
+  "lon": -82.518,
+  "elev": 141,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KIIY",
+  "icaoId": "KIIY",
+  "iataId": null,
+  "faaId": "IIY",
+  "wmoId": null,
+  "site": "Washington/Wilkes Cnty",
+  "lat": 33.77969,
+  "lon": -82.81351,
+  "elev": 192,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KJCA",
+  "icaoId": "KJCA",
+  "iataId": null,
+  "faaId": "JCA",
+  "wmoId": null,
+  "site": "Jefferson/Jackson Cnty",
+  "lat": 34.1739,
+  "lon": -83.5583,
+  "elev": 287,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KJZP",
+  "icaoId": "KJZP",
+  "iataId": null,
+  "faaId": "JZP",
+  "wmoId": null,
+  "site": "Jasper/Pickens Cnty",
+  "lat": 34.45415,
+  "lon": -84.45972,
+  "elev": 462,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KLGC",
+  "icaoId": "KLGC",
+  "iataId": "LGC",
+  "faaId": "LGC",
+  "wmoId": null,
+  "site": "La Grange/Callaway Arpt",
+  "lat": 33.0093,
+  "lon": -85.07173,
+  "elev": 209,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KLQK",
+  "icaoId": "KLQK",
+  "iataId": "LQK",
+  "faaId": "LQK",
+  "wmoId": null,
+  "site": "Pickens Cnty",
+  "lat": 34.80686,
+  "lon": -82.70469,
+  "elev": 291,
+  "state": "SC",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KLZU",
+  "icaoId": "KLZU",
+  "iataId": "LZU",
+  "faaId": "LZU",
+  "wmoId": null,
+  "site": "Lawrenceville/Gwinnett Cnty",
+  "lat": 33.9828,
+  "lon": -83.95851,
+  "elev": 316,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KMEH",
+  "icaoId": "KMEH",
+  "iataId": null,
+  "faaId": null,
+  "wmoId": null,
+  "site": "Meacham ",
+  "lat": 45.512,
+  "lon": -118.425,
+  "elev": 1138,
+  "state": "OR",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KMGE",
+  "icaoId": "KMGE",
+  "iataId": "MGE",
+  "faaId": "MGE",
+  "wmoId": "72227",
+  "site": "Marietta/Dobbins AFB",
+  "lat": 33.91892,
+  "lon": -84.52665,
+  "elev": 309,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KMLJ",
+  "icaoId": "KMLJ",
+  "iataId": "MLJ",
+  "faaId": "MLJ",
+  "wmoId": null,
+  "site": "Milledgeville/Baldwin Cnty",
+  "lat": 33.153,
+  "lon": -83.242,
+  "elev": 115,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KMML",
+  "icaoId": "KMML",
+  "iataId": "MML",
+  "faaId": "MML",
+  "wmoId": null,
+  "site": "Marshall Muni",
+  "lat": 44.4504,
+  "lon": -95.82149,
+  "elev": 358,
+  "state": "MN",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KMTC",
+  "icaoId": "KMTC",
+  "iataId": "MTC",
+  "faaId": "MTC",
+  "wmoId": null,
+  "site": "Selfridge ANGB",
+  "lat": 42.60452,
+  "lon": -82.83534,
+  "elev": 177,
+  "state": "MI",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KOCH",
+  "icaoId": "KOCH",
+  "iataId": "OCH",
+  "faaId": "OCH",
+  "wmoId": null,
+  "site": "Nacogdoches Rgnl",
+  "lat": 31.58089,
+  "lon": -94.70807,
+  "elev": 105,
+  "state": "TX",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KOKZ",
+  "icaoId": "KOKZ",
+  "iataId": null,
+  "faaId": "OKZ",
+  "wmoId": null,
+  "site": "Sandersville/Kaolin Fld",
+  "lat": 32.96512,
+  "lon": -82.8387,
+  "elev": 128,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KOPN",
+  "icaoId": "KOPN",
+  "iataId": null,
+  "faaId": "OPN",
+  "wmoId": null,
+  "site": "Thomaston/Upson Cnty",
+  "lat": 32.95396,
+  "lon": -84.25945,
+  "elev": 241,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KPDK",
+  "icaoId": "KPDK",
+  "iataId": "PDK",
+  "faaId": "PDK",
+  "wmoId": null,
+  "site": "Atlanta/Dekalb-Peachtree Arpt",
+  "lat": 33.87835,
+  "lon": -84.29801,
+  "elev": 299,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KPIM",
+  "icaoId": "KPIM",
+  "iataId": "PIM",
+  "faaId": "PIM",
+  "wmoId": null,
+  "site": "Pine Mountain/Harris Cnty",
+  "lat": 32.84206,
+  "lon": -84.87656,
+  "elev": 274,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KPUJ",
+  "icaoId": "KPUJ",
+  "iataId": null,
+  "faaId": "PUJ",
+  "wmoId": null,
+  "site": "Dallas/Paulding Cnty",
+  "lat": 33.90846,
+  "lon": -84.93687,
+  "elev": 385,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KPWT",
+  "icaoId": "KPWT",
+  "iataId": "PWT",
+  "faaId": "PWT",
+  "wmoId": null,
+  "site": "Bremerton Arpt",
+  "lat": 47.49416,
+  "lon": -122.7594,
+  "elev": 143,
+  "state": "WA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KRHP",
+  "icaoId": "KRHP",
+  "iataId": null,
+  "faaId": "RHP",
+  "wmoId": null,
+  "site": "Andrews/W Carolina Rgnl",
+  "lat": 35.19393,
+  "lon": -83.86182,
+  "elev": 515,
+  "state": "NC",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KRIW",
+  "icaoId": "KRIW",
+  "iataId": "RIW",
+  "faaId": "RIW",
+  "wmoId": "72672",
+  "site": "Riverton Rgnl",
+  "lat": 43.06218,
+  "lon": -108.44705,
+  "elev": 1662,
+  "state": "WY",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KRMG",
+  "icaoId": "KRMG",
+  "iataId": "RMG",
+  "faaId": "RMG",
+  "wmoId": "72320",
+  "site": "Rome/Russell Arpt",
+  "lat": 34.34834,
+  "lon": -85.16157,
+  "elev": 196,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KRYY",
+  "icaoId": "KRYY",
+  "iataId": null,
+  "faaId": "RYY",
+  "wmoId": null,
+  "site": "Marietta/Cobb Cnty",
+  "lat": 34.01459,
+  "lon": -84.5964,
+  "elev": 306,
+  "state": "GA",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KRZR",
+  "icaoId": "KRZR",
+  "iataId": null,
+  "faaId": "RZR",
+  "wmoId": null,
+  "site": "Cleveland Rgnl",
+  "lat": 35.20704,
+  "lon": -84.80045,
+  "elev": 259,
+  "state": "TN",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KSGR",
+  "icaoId": "KSGR",
+  "iataId": "SGR",
+  "faaId": "SGR",
+  "wmoId": null,
+  "site": "Houston/Sugar Land Rgnl",
+  "lat": 29.61971,
+  "lon": -95.65748,
+  "elev": 22,
+  "state": "TX",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "KTOC",
+  "icaoId": "KTOC",
+  "iataId": "TOC",
+  "faaId": "TOC",
+  "wmoId": null,
+  "site": "Toccoa/Lefourneau Fld",
+  "lat": 34.58797,
+  "lon": -83.2974,
+  "elev": 292,
+  "state": "GA",
+  "country": "US",
+  "priority": 4,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KVPC",
+  "icaoId": "KVPC",
+  "iataId": null,
+  "faaId": "VPC",
+  "wmoId": null,
+  "site": "Cartersville Arpt",
+  "lat": 34.11585,
+  "lon": -84.85071,
+  "elev": 234,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KWDR",
+  "icaoId": "KWDR",
+  "iataId": "WDR",
+  "faaId": "WDR",
+  "wmoId": null,
+  "site": "Winder/Barrow Cnty",
+  "lat": 33.981,
+  "lon": -83.667,
+  "elev": 280,
+  "state": "GA",
+  "country": "US",
+  "priority": 5,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "KYIP",
+  "icaoId": "KYIP",
+  "iataId": "YIP",
+  "faaId": "YIP",
+  "wmoId": null,
+  "site": "Detroit/Willow Run Arpt",
+  "lat": 42.24196,
+  "lon": -83.52139,
+  "elev": 215,
+  "state": "MI",
+  "country": "US",
+  "priority": 6,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ },
+ {
+  "id": "PAHY",
+  "icaoId": "PAHY",
+  "iataId": "HYG",
+  "faaId": "HYG",
+  "wmoId": null,
+  "site": "Hydaburg",
+  "lat": 55.202,
+  "lon": -132.825,
+  "elev": 0,
+  "state": "AK",
+  "country": "US",
+  "priority": 3,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "PANV",
+  "icaoId": "PANV",
+  "iataId": "ANV",
+  "faaId": "ANV",
+  "wmoId": null,
+  "site": "Anvik Arpt",
+  "lat": 62.647,
+  "lon": -160.191,
+  "elev": 91,
+  "state": "AK",
+  "country": "US",
+  "priority": 2,
+  "siteType": [
+   "METAR"
+  ]
+ },
+ {
+  "id": "UUEE",
+  "icaoId": "UUEE",
+  "iataId": "SVO",
+  "faaId": null,
+  "wmoId": null,
+  "site": "Moscow/Sheremetyevo Intl",
+  "lat": 55.973,
+  "lon": 37.415,
+  "elev": 186,
+  "state": "MO",
+  "country": "RU",
+  "priority": 0,
+  "siteType": [
+   "METAR",
+   "TAF"
+  ]
+ }
+]
