@@ -1,0 +1,11 @@
+# Only what the build needs goes to the Docker daemon.
+.git
+.github
+bin/
+docs/
+deploy/
+*.md
+Dockerfile
+.dockerignore
+.env
+.env.*
