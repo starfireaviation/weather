@@ -1,0 +1,33 @@
+# The Cloudflare tunnel sends api.starfireaviation.com to Traefik over HTTPS.
+# This service owns the /weather paths of that hostname; Traefik strips the
+# prefix, so /weather/v1/metars reaches the pod as /v1/metars. Other services
+# add their own paths on the same hostname.
+#
+# Only the public paths are routed: /metrics and /readyz stay inside the
+# cluster.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-prefix
+spec:
+  stripPrefix:
+    prefixes: [/weather]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: weather
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: weather-strip-prefix@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: api.starfireaviation.com
+      http:
+        paths:
+          - {path: /weather/v1, pathType: Prefix, backend: {service: {name: weather, port: {name: http}}}}
+          - {path: /weather/healthz, pathType: Exact, backend: {service: {name: weather, port: {name: http}}}}
+          - {path: /weather/openapi.yaml, pathType: Exact, backend: {service: {name: weather, port: {name: http}}}}
+          - {path: /weather, pathType: Exact, backend: {service: {name: weather, port: {name: http}}}}
+          - {path: /weather/, pathType: Exact, backend: {service: {name: weather, port: {name: http}}}}
+  tls: [{hosts: [api.starfireaviation.com]}]

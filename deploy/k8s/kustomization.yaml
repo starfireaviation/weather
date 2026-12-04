@@ -1,0 +1,17 @@
+# The weather service on the k3s cluster: kubectl apply -k deploy/k8s
+# No secrets: the image is public and every setting is in config.yaml.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: weather
+labels:
+  - pairs: {app.kubernetes.io/part-of: weather}
+    includeSelectors: false
+resources:
+  - namespace.yaml
+  - config.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+images:
+  - name: ghcr.io/starfireaviation/weather
+    newTag: 0.1.0
