@@ -1,0 +1,360 @@
+openapi: 3.1.0
+info:
+  title: Starfire Aviation weather service
+  version: "1"
+  description: |
+    METARs, TAFs and stations from aviationweather.gov, refreshed every minute
+    (METARs), every five minutes (TAFs) and daily (stations), with flight
+    categories and flags worked out for LED METAR maps.
+
+    Responses carry an ETag and Cache-Control; send If-None-Match to get a
+    304 with no body until the weather changes. Identifiers may be ICAO
+    (KLZU) or FAA (LZU), in any case.
+  license:
+    name: Apache-2.0
+servers:
+  - url: https://api.starfireaviation.com/weather
+paths:
+  /v1/metars:
+    get:
+      summary: Latest METARs for a set of stations
+      parameters:
+        - $ref: "#/components/parameters/ids"
+        - $ref: "#/components/parameters/bbox"
+        - $ref: "#/components/parameters/state"
+        - $ref: "#/components/parameters/country"
+        - $ref: "#/components/parameters/fields"
+      responses:
+        "200":
+          description: METARs, in the order of ids= when given, else by station.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, metars]
+                properties:
+                  count: {type: integer}
+                  metars:
+                    type: array
+                    items: {$ref: "#/components/schemas/Metar"}
+                  missing:
+                    type: array
+                    description: Requested ids with no recent METAR.
+                    items: {type: string}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/Error"}
+  /v1/metars/{id}:
+    get:
+      summary: Latest METAR for one station
+      parameters:
+        - $ref: "#/components/parameters/id"
+        - $ref: "#/components/parameters/fields"
+      responses:
+        "200":
+          description: The METAR.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Metar"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "404": {$ref: "#/components/responses/Error"}
+  /v1/metars/{id}/history:
+    get:
+      summary: Past METARs for one station (not enabled yet)
+      description: Answers 501 until history storage is added.
+      parameters:
+        - $ref: "#/components/parameters/id"
+        - {name: from, in: query, schema: {type: string, format: date-time}, description: Default 24 hours ago.}
+        - {name: to, in: query, schema: {type: string, format: date-time}, description: Default now.}
+      responses:
+        "200":
+          description: METARs observed between from and to.
+        "501": {$ref: "#/components/responses/Error"}
+  /v1/tafs:
+    get:
+      summary: Current TAFs for a set of stations
+      parameters:
+        - $ref: "#/components/parameters/ids"
+        - $ref: "#/components/parameters/bbox"
+        - $ref: "#/components/parameters/state"
+        - $ref: "#/components/parameters/country"
+        - $ref: "#/components/parameters/fields"
+      responses:
+        "200":
+          description: TAFs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer}
+                  tafs:
+                    type: array
+                    items: {$ref: "#/components/schemas/TAF"}
+                  missing:
+                    type: array
+                    items: {type: string}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/Error"}
+  /v1/tafs/{id}:
+    get:
+      summary: Current TAF for one station
+      parameters:
+        - $ref: "#/components/parameters/id"
+        - $ref: "#/components/parameters/fields"
+      responses:
+        "200":
+          description: The TAF.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TAF"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "404": {$ref: "#/components/responses/Error"}
+  /v1/stations:
+    get:
+      summary: Stations
+      parameters:
+        - $ref: "#/components/parameters/ids"
+        - $ref: "#/components/parameters/bbox"
+        - $ref: "#/components/parameters/state"
+        - $ref: "#/components/parameters/country"
+        - $ref: "#/components/parameters/fields"
+      responses:
+        "200":
+          description: Stations.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer}
+                  stations:
+                    type: array
+                    items: {$ref: "#/components/schemas/Station"}
+                  missing:
+                    type: array
+                    items: {type: string}
+        "400": {$ref: "#/components/responses/Error"}
+  /v1/stations/{id}:
+    get:
+      summary: One station
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: The station.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Station"}
+        "404": {$ref: "#/components/responses/Error"}
+  /v1/categories:
+    get:
+      summary: Flight category and flags per station, for LED maps
+      description: |
+        One entry per requested station, in the order of ids=, including
+        stations with no data (source "none"), so a controller can walk its
+        LEDs and the list together. With at= in the future the TAF is used,
+        falling back to the METAR for stations without a TAF.
+      parameters:
+        - $ref: "#/components/parameters/ids"
+        - $ref: "#/components/parameters/bbox"
+        - $ref: "#/components/parameters/state"
+        - $ref: "#/components/parameters/country"
+        - name: at
+          in: query
+          description: '"now" (default), "+3h", "+90m", or an RFC 3339 time, at most 36 hours ahead.'
+          schema: {type: string}
+      responses:
+        "200":
+          description: Categories.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer}
+                  at: {type: string, format: date-time}
+                  stations:
+                    type: array
+                    items: {$ref: "#/components/schemas/CategoryEntry"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/Error"}
+  /v1/status:
+    get:
+      summary: Version and the state of each data set
+      responses:
+        "200": {description: Status.}
+  /healthz:
+    get:
+      summary: Liveness (always "ok" while the process runs)
+      responses:
+        "200": {description: ok}
+  /readyz:
+    get:
+      summary: Readiness (ready once METARs have loaded)
+      responses:
+        "200": {description: ready}
+        "503": {description: not loaded yet}
+  /metrics:
+    get:
+      summary: Prometheus metrics
+      responses:
+        "200": {description: Metrics in the Prometheus text format.}
+components:
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      description: ICAO or FAA identifier (KLZU or LZU).
+      schema: {type: string}
+    ids:
+      name: ids
+      in: query
+      description: Comma-separated identifiers, at most 1000. One of ids, bbox, state or country is required.
+      schema: {type: string}
+      example: KLZU,KATL,KPDK
+    bbox:
+      name: bbox
+      in: query
+      description: minLat,minLon,maxLat,maxLon
+      schema: {type: string}
+      example: 33,-85,35,-83
+    state:
+      name: state
+      in: query
+      description: Two-letter state or province code. Without country=, a US state.
+      schema: {type: string}
+      example: GA
+    country:
+      name: country
+      in: query
+      description: Two-letter country code.
+      schema: {type: string}
+      example: US
+    fields:
+      name: fields
+      in: query
+      description: Comma-separated top-level fields to return (station is always included).
+      schema: {type: string}
+      example: category,flags
+  responses:
+    NotModified:
+      description: The client's copy (If-None-Match) is current.
+    Error:
+      description: An error.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: {type: string}
+  schemas:
+    Category:
+      type: string
+      enum: [VFR, MVFR, IFR, LIFR, ""]
+      description: Empty when there is not enough data to decide.
+    Flags:
+      type: object
+      properties:
+        thunderstorm: {type: boolean, description: TS in present weather (including VCTS).}
+        lightning: {type: boolean, description: A thunderstorm, or LTG anywhere in the report.}
+        freezing: {type: boolean}
+        snow: {type: boolean}
+        fog: {type: boolean}
+    Cloud:
+      type: object
+      properties:
+        cover: {type: string, enum: [SKC, CLR, NCD, NSC, CAVOK, FEW, SCT, BKN, OVC, OVX]}
+        baseFtAgl: {type: integer}
+        type: {type: string, enum: [CB, TCU]}
+    Metar:
+      type: object
+      properties:
+        station: {type: string}
+        type: {type: string, enum: [METAR, SPECI]}
+        raw: {type: string}
+        observed: {type: string, format: date-time}
+        ageMinutes: {type: integer}
+        stale: {type: boolean, description: Older than the service's stale limit (90 minutes by default).}
+        lat: {type: number}
+        lon: {type: number}
+        elevationM: {type: number}
+        tempC: {type: number}
+        dewpointC: {type: number}
+        windDirDeg: {type: integer, description: Absent when variable or missing.}
+        windVariable: {type: boolean}
+        windSpeedKt: {type: integer}
+        windGustKt: {type: integer}
+        visibilitySm: {type: number}
+        visibilityPlus: {type: boolean, description: The visibility is "or more" (10+, P6SM).}
+        altimInHg: {type: number}
+        weather: {type: string, example: "-RA BR"}
+        clouds:
+          type: array
+          items: {$ref: "#/components/schemas/Cloud"}
+        vertVisFt: {type: integer}
+        ceilingFt: {type: integer}
+        category: {$ref: "#/components/schemas/Category"}
+        flags: {$ref: "#/components/schemas/Flags"}
+    Forecast:
+      type: object
+      properties:
+        from: {type: string, format: date-time}
+        to: {type: string, format: date-time}
+        change: {type: string, enum: [FM, BECMG, TEMPO, PROB]}
+        becoming: {type: string, format: date-time}
+        probability: {type: integer}
+        windDirDeg: {type: integer}
+        windVariable: {type: boolean}
+        windSpeedKt: {type: integer}
+        windGustKt: {type: integer}
+        visibilitySm: {type: number}
+        visibilityPlus: {type: boolean}
+        weather: {type: string}
+        clouds:
+          type: array
+          items: {$ref: "#/components/schemas/Cloud"}
+        vertVisFt: {type: integer}
+        category: {$ref: "#/components/schemas/Category"}
+    TAF:
+      type: object
+      properties:
+        station: {type: string}
+        raw: {type: string}
+        issued: {type: string, format: date-time}
+        validFrom: {type: string, format: date-time}
+        validTo: {type: string, format: date-time}
+        lat: {type: number}
+        lon: {type: number}
+        forecasts:
+          type: array
+          items: {$ref: "#/components/schemas/Forecast"}
+    Station:
+      type: object
+      properties:
+        icao: {type: string}
+        iata: {type: string}
+        faa: {type: string}
+        name: {type: string}
+        state: {type: string}
+        country: {type: string}
+        lat: {type: number}
+        lon: {type: number}
+        elevationM: {type: number}
+        reports:
+          type: array
+          items: {type: string}
+    CategoryEntry:
+      type: object
+      properties:
+        station: {type: string}
+        source: {type: string, enum: [metar, taf, none]}
+        category: {$ref: "#/components/schemas/Category"}
+        worstCategory: {$ref: "#/components/schemas/Category"}
+        thunderstormPossible: {type: boolean}
+        time: {type: string, format: date-time, description: When the METAR was observed or the TAF issued.}
+        ageMinutes: {type: integer}
+        stale: {type: boolean}
+        windSpeedKt: {type: integer}
+        windGustKt: {type: integer}
+        flags: {$ref: "#/components/schemas/Flags"}
