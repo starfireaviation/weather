@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/starfireaviation/weather/internal/awc"
+	"github.com/starfireaviation/weather/internal/maps"
 	"github.com/starfireaviation/weather/internal/metrics"
 	"github.com/starfireaviation/weather/internal/store"
 )
@@ -49,8 +50,13 @@ func loadedStore(t *testing.T) *store.Memory {
 
 func newServer(t *testing.T, mem *store.Memory) (*Server, http.Handler) {
 	t.Helper()
+	set, _, err := maps.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
 	s := &Server{
 		Store:      mem,
+		Maps:       set,
 		Metrics:    metrics.New(),
 		Version:    "test",
 		StaleAfter: 90 * time.Minute,

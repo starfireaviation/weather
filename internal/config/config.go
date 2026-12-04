@@ -30,6 +30,9 @@ type Config struct {
 	LogLevel   slog.Level
 	// LogFormat is "json" (production) or "text" (local development).
 	LogFormat string
+	// MapsDir, if set, holds extra map profiles (*.json) that add to or
+	// replace the built-in ones.
+	MapsDir string
 }
 
 // Load builds a Config from getenv (normally os.Getenv). version goes into
@@ -66,6 +69,7 @@ func Load(getenv func(string) string, version string) (Config, error) {
 		StationInterval: dur("STATION_INTERVAL", "24h", time.Hour),
 		StaleAfter:      dur("STALE_AFTER", "90m", time.Minute),
 		LogFormat:       strings.ToLower(get("LOG_FORMAT", "json")),
+		MapsDir:         get("MAPS_DIR", ""),
 	}
 	if u, err := url.Parse(cfg.UpstreamURL); err != nil || u.Scheme == "" || u.Host == "" {
 		errs = append(errs, fmt.Errorf("UPSTREAM_URL: %q is not an absolute URL", cfg.UpstreamURL))

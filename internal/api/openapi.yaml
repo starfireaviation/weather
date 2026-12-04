@@ -178,6 +178,73 @@ paths:
                     items: {$ref: "#/components/schemas/CategoryEntry"}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/Error"}
+  /v1/maps:
+    get:
+      summary: Map profiles
+      description: The LED METAR maps the service knows, each a named list of stations in LED order.
+      responses:
+        "200":
+          description: Map profiles, by id.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer}
+                  maps:
+                    type: array
+                    items: {$ref: "#/components/schemas/MapSummary"}
+  /v1/maps/{id}:
+    get:
+      summary: Every LED of one map
+      description: |
+        One entry per LED, in LED order, including LEDs with no station
+        (placeholder) and stations with no data (source "none"). With
+        format=text, one line per LED for small controllers:
+
+            <index> <station> <category> <flags>
+
+        separated by single spaces, "-" for an empty field. Flag letters:
+        T thunderstorm (in a forecast, also possible), L lightning, W windy
+        (wind or gust at or above the map's windKt), Z freezing, S snow,
+        F fog, X stale, N no data, H home airport. In a forecast the text
+        category is the worst including TEMPO and PROB groups.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+          example: klzu-gift
+        - name: format
+          in: query
+          schema: {type: string, enum: [json, text], default: json}
+        - name: at
+          in: query
+          description: '"now" (default), "+3h", "+90m", or an RFC 3339 time, at most 36 hours ahead.'
+          schema: {type: string}
+      responses:
+        "200":
+          description: The map's LEDs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  map: {$ref: "#/components/schemas/MapSummary"}
+                  count: {type: integer}
+                  at: {type: string, format: date-time}
+                  leds:
+                    type: array
+                    items: {$ref: "#/components/schemas/LED"}
+            text/plain:
+              schema: {type: string}
+              example: |
+                0 KLZU MVFR LH
+                1 K18A LIFR TL
+                2 K3J7 - N
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
   /v1/status:
     get:
       summary: Version and the state of each data set
@@ -358,3 +425,21 @@ components:
         windSpeedKt: {type: integer}
         windGustKt: {type: integer}
         flags: {$ref: "#/components/schemas/Flags"}
+    MapSummary:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        description: {type: string}
+        home: {type: string}
+        windKt: {type: integer, description: Wind or gust at which a station is flagged windy.}
+        leds: {type: integer}
+    LED:
+      allOf:
+        - {$ref: "#/components/schemas/CategoryEntry"}
+        - type: object
+          properties:
+            index: {type: integer}
+            windy: {type: boolean}
+            home: {type: boolean}
+            placeholder: {type: boolean, description: An LED with no station.}

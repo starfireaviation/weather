@@ -1,0 +1,14 @@
+{
+  "id": "klzu-gift",
+  "name": "KLZU gift map",
+  "description": "22x22 sectional map around Gwinnett County (KLZU), 47 METAR stations, ESP32 controller. LED order not yet confirmed against the wiring: the list follows the station table in the build notes.",
+  "home": "KLZU",
+  "windKt": 25,
+  "stations": [
+    "KLZU", "K18A", "K3J7", "K49A", "K6A2", "K9A5", "KAHN", "KAJR", "KATL", "KCCO",
+    "KCNI", "KCPP", "KCTJ", "KCVC", "KCZL", "KD73", "KDNN", "KDZJ", "KEBA", "KFFC",
+    "KFTY", "KGVL", "KHMP", "KHQU", "KIIY", "KJCA", "KJZP", "KLGC", "KMGE", "KMLJ",
+    "KOKZ", "KOPN", "KPDK", "KPIM", "KPUJ", "KRMG", "KRYY", "KTOC", "KVPC", "KWDR",
+    "K1A5", "KRHP", "KAND", "KCEU", "KLQK", "KCHA", "KRZR"
+  ]
+}

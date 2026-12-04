@@ -11,12 +11,14 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"slices"
 	"syscall"
 	"time"
 
 	"github.com/starfireaviation/weather/internal/api"
 	"github.com/starfireaviation/weather/internal/awc"
 	"github.com/starfireaviation/weather/internal/config"
+	"github.com/starfireaviation/weather/internal/maps"
 	"github.com/starfireaviation/weather/internal/metrics"
 	"github.com/starfireaviation/weather/internal/poller"
 	"github.com/starfireaviation/weather/internal/store"
@@ -48,6 +50,14 @@ func run() error {
 	slog.SetDefault(logger)
 	logger.Info("starting", "version", version, "addr", cfg.Addr, "upstream", cfg.UpstreamURL)
 
+	mapSet, replaced, err := maps.Load(cfg.MapsDir)
+	if err != nil {
+		return fmt.Errorf("map profiles: %w", err)
+	}
+	for _, p := range mapSet.All() {
+		logger.Info("map profile", "id", p.ID, "leds", len(p.Stations), "replacesBuiltin", slices.Contains(replaced, p.ID))
+	}
+
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
@@ -75,6 +85,7 @@ func run() error {
 		Addr: cfg.Addr,
 		Handler: (&api.Server{
 			Store:      mem,
+			Maps:       mapSet,
 			Metrics:    reg,
 			Version:    version,
 			StaleAfter: cfg.StaleAfter,
