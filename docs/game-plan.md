@@ -32,8 +32,8 @@ Raspberry Pi cluster in the hangar and reachable from the internet like ttug.net
 |---|---|---|---|
 | 0 | Repo, access, decisions | Repo exists and Claude can push | Done 2026-12-04 |
 | 1 | Core service: fetch, parse, store, `/v1` API, tests from real upstream files | `go test ./...` passes; a local run serves KLZU | Done 2026-12-04 |
-| 2 | Image and CI: Dockerfile, multi-arch build, release-please, Renovate | `v0.1.0` publishes `ghcr.io/starfireaviation/weather` | In this PR; verified when the first release PR merges |
-| 3 | Deploy: `deploy/k8s` (namespace, Deployment, Service, Ingress with StripPrefix, PDB), `api.starfireaviation.com` tunnel hostname, Cloudflare cache and rate-limit rules, `docs/deploy.md` | `curl https://api.starfireaviation.com/weather/v1/metars/KLZU` works from a phone on cellular; deleting a pod drops no requests | Waiting on the starfireaviation.com move to Cloudflare |
+| 2 | Image and CI: Dockerfile, multi-arch build, release-please, Renovate | `v0.1.0` publishes `ghcr.io/starfireaviation/weather` | Done 2026-12-04: v0.1.0 published (public) |
+| 3 | Deploy: `deploy/k8s` (namespace, Deployment, Service, Ingress with StripPrefix, PDB), `api.starfireaviation.com` tunnel hostname, Cloudflare cache and rate-limit rules, `docs/deploy.md` | `curl https://api.starfireaviation.com/weather/v1/metars/KLZU` works from a phone on cellular; deleting a pod drops no requests | Manifests and [runbook](deploy.md) written; applying waits on the starfireaviation.com move to Cloudflare |
 | 4 | Map features: map profiles (stations in LED order, e.g. `klzu-gift`), a compact `/v1/maps/{id}` response, wind/gust thresholds | The KLZU gift map's ESP32 runs off the service, falling back to aviationweather.gov | |
 | 5 | Operations: outside uptime check on `/healthz`, alert when data goes stale, vault copy of the runbook | Monitor green | |
 | 6 | Later: history in CloudNativePG, NATS events, PIREPs/AIRMETs, MOS | As the aircraft sites and WOPR need them | |

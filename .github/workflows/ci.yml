@@ -42,3 +42,21 @@ jobs:
         run: |
           docker buildx build --platform linux/amd64 --load -t weather:ci --build-arg VERSION=ci --cache-from type=gha .
           test "$(docker run --rm weather:ci -version)" = ci
+
+  # The Kubernetes manifests build and match the API schemas (the Traefik
+  # Middleware against its published CRD schema).
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: kustomize build and kubeconform
+        run: |
+          kubectl kustomize deploy/k8s > /tmp/weather.yaml
+          go run github.com/yannh/kubeconform/cmd/kubeconform@latest -strict -summary \
+            -kubernetes-version 1.34.0 \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            /tmp/weather.yaml
