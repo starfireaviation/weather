@@ -1,0 +1,14 @@
+# Every setting the service reads; see the README for what each does.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: weather-config
+data:
+  ADDR: ":8080"
+  UPSTREAM_URL: https://aviationweather.gov
+  METAR_INTERVAL: 1m
+  TAF_INTERVAL: 5m
+  STATION_INTERVAL: 24h
+  STALE_AFTER: 90m
+  LOG_FORMAT: json
+  LOG_LEVEL: info

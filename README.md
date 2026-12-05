@@ -10,6 +10,7 @@ has no web UI.
 - **Public URL (after Phase 3):** `https://api.starfireaviation.com/weather`
 - **API description:** [`internal/api/openapi.yaml`](internal/api/openapi.yaml), also served at `/openapi.yaml`
 - **Plan and decisions:** [`docs/game-plan.md`](docs/game-plan.md)
+- **Deploying:** [`docs/deploy.md`](docs/deploy.md) (manifests in [`deploy/k8s`](deploy/k8s))
 
 ## Endpoints
 
@@ -96,6 +97,7 @@ When upstream fails, the service keeps serving what it has (each METAR's `ageMin
 | `internal/maps` | Map profiles; built-in ones in `internal/maps/profiles` |
 | `internal/poller` | Fetches each data set on its interval |
 | `internal/api` | HTTP handlers and the OpenAPI description |
+| `deploy/k8s` | Kustomize manifests for the k3s cluster |
 
 ## Releases
 

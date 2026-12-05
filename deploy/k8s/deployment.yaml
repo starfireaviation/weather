@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather
+  labels: {app.kubernetes.io/name: weather}
+spec:
+  # Each replica polls aviationweather.gov on its own (a conditional request
+  # a minute for METARs), so two replicas mean two light pollers.
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app.kubernetes.io/name: weather}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: weather}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      # Spread the replicas so one node going down doesn't take the service.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app.kubernetes.io/name: weather}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: weather
+          image: ghcr.io/starfireaviation/weather
+          ports: [{name: http, containerPort: 8080}]
+          envFrom:
+            - configMapRef: {name: weather-config}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          # Measured at about 48 MB with every station loaded and after
+          # country-wide queries; the limit leaves room for a reload while
+          # the old copy is still being served.
+          resources:
+            requests: {cpu: 20m, memory: 64Mi}
+            limits: {memory: 192Mi}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 3
+          # Ready once the first METARs have loaded (normally a second or
+          # two); it stays ready if aviationweather.gov later goes down.
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: weather
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: weather}
