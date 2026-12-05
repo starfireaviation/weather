@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/starfireaviation/weather/internal/maps"
 	"github.com/starfireaviation/weather/internal/metrics"
 	"github.com/starfireaviation/weather/internal/store"
 )
@@ -23,7 +24,9 @@ type Server struct {
 	Store *store.Memory
 	// History is nil until history storage is added; the history endpoints
 	// then answer 501.
-	History    store.History
+	History store.History
+	// Maps holds the map profiles; /v1/maps lists none when it is nil.
+	Maps       *maps.Set
 	Metrics    *metrics.Registry
 	Version    string
 	StaleAfter time.Duration
@@ -66,6 +69,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/stations", s.listStations)
 	mux.HandleFunc("GET /v1/stations/{id}", s.getStation)
 	mux.HandleFunc("GET /v1/categories", s.categories)
+	mux.HandleFunc("GET /v1/maps", s.listMaps)
+	mux.HandleFunc("GET /v1/maps/{id}", s.getMap)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "no such endpoint; see /openapi.yaml")
 	})
