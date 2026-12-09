@@ -14,4 +14,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/starfireaviation/weather
-    newTag: 0.1.0
+    newTag: 0.2.0
