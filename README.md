@@ -7,8 +7,9 @@ It keeps the latest weather for every reporting station in memory, refreshed fro
 JSON with flight categories and the flags a map needs (lightning, freezing, snow, fog). It
 has no web UI.
 
-- **Public URL (after Phase 3):** `https://api.starfireaviation.com/weather`
-- **API description:** [`internal/api/openapi.yaml`](internal/api/openapi.yaml), also served at `/openapi.yaml`
+- **Public URL:** `https://api.starfireaviation.com/weather`
+- **API description:** [`internal/api/openapi.yaml`](internal/api/openapi.yaml), also served at [`/openapi.yaml`](https://api.starfireaviation.com/weather/openapi.yaml)
+- **Using the API:** [`docs/api.md`](docs/api.md) (examples, caching, limits, errors)
 - **Plan and decisions:** [`docs/game-plan.md`](docs/game-plan.md)
 - **Deploying:** [`docs/deploy.md`](docs/deploy.md) (manifests in [`deploy/k8s`](deploy/k8s))
 
