@@ -40,8 +40,8 @@ jobs:
           cache-to: type=gha,mode=max
       - name: the amd64 image runs
         run: |
-          docker buildx build --platform linux/amd64 --load -t weather:ci --build-arg VERSION=ci --cache-from type=gha .
-          test "$(docker run --rm weather:ci -version)" = ci
+          docker buildx build --platform linux/amd64 --load -t weather:ci-${{ github.run_id }} --build-arg VERSION=ci --cache-from type=gha .
+          test "$(docker run --rm weather:ci-${{ github.run_id }} -version)" = ci
 
   # The Kubernetes manifests build and match the API schemas (the Traefik
   # Middleware against its published CRD schema).
