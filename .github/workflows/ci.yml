@@ -8,9 +8,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, trident]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -26,7 +30,7 @@ jobs:
   # The image builds for both platforms (nothing is pushed). Publishing
   # happens in release.yml when a release PR is merged.
   image:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, trident]
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
@@ -46,7 +50,7 @@ jobs:
   # The Kubernetes manifests build and match the API schemas (the Traefik
   # Middleware against its published CRD schema).
   manifests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, trident]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
