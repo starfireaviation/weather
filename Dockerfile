@@ -3,7 +3,7 @@
 # cross-compiles for the target (arm64 for the Turing Pi / Raspberry Pi
 # nodes, amd64 for anything else), so no emulation is needed.
 
-FROM --platform=$BUILDPLATFORM golang:1.27 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5 AS build
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev
 WORKDIR /src
