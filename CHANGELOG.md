@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/starfireaviation/weather/compare/v0.2.0...v0.2.1) (2026-12-18)
+
+
+### Bug fixes
+
+* update Go to 1.27.5 for standard library security fixes ([#9](https://github.com/starfireaviation/weather/issues/9)) ([891e5b4](https://github.com/starfireaviation/weather/commit/891e5b42e0f59b329fa703ea94f9dbab43c59e33))
+
 ## [0.2.0](https://github.com/starfireaviation/weather/compare/v0.1.0...v0.2.0) (2026-12-05)
 
 
